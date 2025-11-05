@@ -42,12 +42,7 @@ function cargarDatosInvitado() {
         return;
     }
 
-    // Base de datos simulada
-    const invitados = {
-        '1': { nombre: 'Ana Pérez', pases: 3 },
-        '2': { nombre: 'Luis García', pases: 2 },
-        '3': { nombre: 'María López', pases: 4 }
-    };
+    
 
     const invitado = invitados[invitadoId];
 
@@ -61,7 +56,7 @@ function cargarDatosInvitado() {
 
 // Función para iniciar el contador de la fecha del evento
 function iniciarContador() {
-    const eventoFecha = new Date("April 26, 2025 00:00:00").getTime();
+    const eventoFecha = new Date("February 7, 2026 00:18:00").getTime();
 
     setInterval(() => {
         const ahora = new Date().getTime();
@@ -127,37 +122,34 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 
-//Funcion para confirmar la asistencia 
+//funcion de RSVP
 function confirmarAsistencia() {
-    const invitado = "Ana Pérez";  // Aquí puedes obtener el nombre dinámicamente si es necesario
-    const pases = 3;  // Aquí puedes obtener la cantidad de pases de forma dinámica
+    const params = new URLSearchParams(window.location.search);
+    const invitadoId = params.get('id');
 
-    const mensaje = `Hola, soy ${invitado} y confirmo mi asistencia con ${pases} pases para la fiesta de quince años de Andria.`;
-    const numeroTelefono = '50236011737'; // Reemplaza con el número de WhatsApp al cual se enviará el mensaje
+    if (!invitadoId || !invitados[invitadoId]) {
+        alert('Invitado no válido o no encontrado.');
+        return;
+    }
 
-    const enlaceWhatsapp = `https://api.whatsapp.com/send?phone=${numeroTelefono}&text=${encodeURIComponent(mensaje)}`;
-    
-    // Abre el enlace de WhatsApp
-    window.open(enlaceWhatsapp, '_blank');
+    const invitado = invitados[invitadoId];
+    const nombre = encodeURIComponent(invitado.nombre);
+    const pases = encodeURIComponent(invitado.pases);
+
+    // URL base del formulario prellenado
+    const urlBase = 'https://docs.google.com/forms/d/e/1FAIpQLSfRwtz5jh91RU5dIveXL37gsAynh-Kh9P9iPDaesf5Vi-yIPQ/viewform?usp=pp_url';
+
+    // Entradas dinámicas
+    const urlFinal = `${urlBase}&entry.1297710131=${nombre}&entry.1099367965=${pases}`;
+
+    // Abrir el formulario en nueva pestaña
+    window.open(urlFinal, '_blank');
 }
+
 //Funcion para abrir waze o maps
-//iglesia
-function elegirAplicacion() {
-    const enlaceGoogleMaps = 'https://maps.app.goo.gl/dfD9cMEbSAdn56qV8';
-    const enlaceWaze = 'https://waze.com/ul?ll=14.558065,-90.729567&navigate=yes';
-
-    // Intentar abrir Google Maps primero
-    window.open(enlaceGoogleMaps, '_blank');
-    
-    // Intentar abrir Waze (en caso de que Google Maps no esté disponible)
-    setTimeout(() => {
-        window.open(enlaceWaze, '_blank');
-    }, 1000); // Retraso para permitir que el primer enlace se abra si está disponible
-}
 //fiesta
 function elegirAplicacionOtraDireccion() {
-    const enlaceGoogleMaps = 'https://maps.app.goo.gl/YokAqLQi9DA7hXXs8';
-    const enlaceWaze = 'https://waze.com/ul?ll=14.558065,-90.729567&navigate=yes';
+    const enlaceGoogleMaps = 'https://maps.app.goo.gl/c5w4MS31dFUCuKfN8';
 
     // Intentar abrir Google Maps primero
     window.open(enlaceGoogleMaps, '_blank');
@@ -168,3 +160,31 @@ function elegirAplicacionOtraDireccion() {
     }, 1000); // Retraso para permitir que el primer enlace se abra si está disponible
 }
 
+document.addEventListener('DOMContentLoaded', function () {
+    const wishForm = document.getElementById("wish-form");
+  
+    if (wishForm) {
+      wishForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+  
+        const nombre = document.getElementById("wish-name").value.trim();
+        const mensaje = document.getElementById("wish-message").value.trim();
+  
+        if (!nombre || !mensaje) {
+          alert("Por favor completa ambos campos.");
+          return;
+        }
+  
+        guardarDeseo(nombre, mensaje)
+          .then(() => {
+            alert("¡Gracias por tu lindo deseo!");
+            wishForm.reset();
+          })
+          .catch((error) => {
+            console.error("Error al guardar el deseo:", error);
+            alert("Hubo un problema. Intenta nuevamente.");
+          });
+      });
+    }
+  });
+  

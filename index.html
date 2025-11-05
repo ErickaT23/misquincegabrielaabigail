@@ -13,8 +13,8 @@
     <link rel="preload" href="/imagenes/F1.png" as="image">
      <!-- Preconnect and Load Fonts -->
      <link rel="preconnect" href="https://fonts.googleapis.com">
-     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Gwendolyn:wght@400;700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
      <script src="https://cdn.lordicon.com/lordicon.js"></script>   
 </head>
 <body>
@@ -30,13 +30,14 @@
     <div id="invitacion">
         <!--Header-->
         <header class="sintillo">
+        </header>
+        <div class="section-title fade-in-element">
             <h1>Mis Quince</h1>
             <h2>Gabriela Abigail</h2>
-        </header>
-        <!-- Sección de Foto -->
-        <div class="section-main fade-in-element">
-            <img src="/Imagenes/v1.jpg" alt="Foto de la quinceañera" width="100%">
         </div>
+        <!--div cerezo-->
+        <div class="section-cerezo0"></div>   
+        <!-- Sección de Foto -->
         <!-- Contador de Fecha Regresiva -->
         <div class="section-countdown fade-in-element">
             <h1>¡Están invitados!</h1>
@@ -67,9 +68,9 @@
         </div>  
         <!-- Música de fondo -->
         <div class="section-music fade-in-element">
-            <h2>"Fifteen - Taylor Swift"</h2>
+            <h2>"Mikrokosmos - BTS"</h2>
           <audio id="musica" controls loop>
-             <source src="/fifteen.mp4" type="audio/mpeg">
+             <source src="/Mikrokosmos-BTS.mp3" type="audio/mpeg">
              Tu navegador no soporta la reproducción de audio.
           </audio>
         </div>   
@@ -78,12 +79,12 @@
          <!-- Bendición de Padres -->
          <div class="section-b fade-in-element">
             <p>Con la bendición de Dios y de mis padres</p>
-            <h1>Maura Bose Fernández</h1>
+            <h1>Ana María Muñoz De Elías </h1>
             <h2>&</h2>
-            <h1>Dante Ross Martínez</h1>
+            <h1>Alexander Elías Aldana</h1>
         </div>
            <!-- Nombre de Invitados y Cantidad de Pases -->
-           <div class="section fade-in-element">
+           <div class="section-invi fade-in-element">
             <h1>Los invitamos con mucho cariño</h1>
             <h3 id="nombreInvitado"></h3>
             <h3 id="cantidadPases"></h3>
@@ -96,41 +97,16 @@
              trigger="loop"
              delay="2000"
              stroke="light"
-             colors="primary:#8B4513,secondary:#C7889D"
+             colors="primary:#bfa25a,secondary:#C7889D"
              style="width:200px;height:200px">
            </lord-icon>
-           <p>Para nosotros es muy importante que confirmes tu asistencia antes del 01 de Marzo, o bien indicarnos si no podrás acompañarnos.</p>
+           <p>Para nosotros es muy importante que confirmes tu asistencia antes del 01 de Febrero, o bien indicarnos si no podrás acompañarnos.</p>
             <button onclick="confirmarAsistencia()">Confirmar</button>
             <div id="confirmacion"></div>
-        </div>
-         <!--imagen-->
-         <div class="section fade-in-element">
-            <img src="/imagenes/v2.jpg" alt="Foto de la quinceañera" width="100%" loading="lazy">
         </div>
         <!-- Itinerario -->
         <div class="section fade-in-element">
           <!--card ceremonia-->
-            <div class="ceremony fade-in-element">
-                <lord-icon
-                 src="https://cdn.lordicon.com/jqmftaai.json"
-                 trigger="loop"
-                 delay="2000"
-                 stroke="light"
-                 colors="primary:#8B4513,secondary:#C7889D"
-                 style="width:200px;height:200px">
-               </lord-icon>
-               <h2>Ceremonia</h2>
-               <p>Iglesia de la Merced</p>
-               <div class="details">
-                   <div class="time-location">
-                     <span class="date"> 22 Marzo</span>
-                     <span class="separator">|</span>
-                     <span class="time">17:00 hrs</span>
-                  </div>
-                     <p>1a Calle Poniente, Antigua Guatemala</p>
-                     <button type="button" class="direction-button" onclick="elegirAplicacion()">Cómo llegar</button>
-               </div>
-            </div>
          <!--card fiesta-->
            <div class="party fade-in-element">
             <lord-icon
@@ -138,18 +114,18 @@
              trigger="loop"
              delay="2000"
              stroke="light"
-             colors="primary:#8B4513,secondary:#C7889D"
+             colors="primary:#bfa25a,secondary:#C7889D"
              style="width:200px;height:200px">
             </lord-icon>
-           <h2>Fiesta</h2>
-           <p>Camino Real Antigua</p>
+           <h2>Recepción</h2>
+           <p>Salon Rincon Alvarado</p>
            <div class="details">
             <div class="time-location">
-                <span class="date"> 22 Marzo</span>
+                <span class="date">07 Febrero</span>
                 <span class="separator">|</span>
-                <span class="time">18:30 hrs</span>
+                <span class="time">6:00 pm a 11:00 pm</span>
             </div>
-        <p>7a Calle Poniente 33b Antigua Guatemala</p>
+        <p>9 Av. 2-05, Cdad. de Guatemala</p>
         <button type="button" class="direction-button" onclick="elegirAplicacionOtraDireccion()">Cómo llegar</button>
            </div>
            </div>
@@ -163,54 +139,17 @@
              trigger="loop"
              delay="2000"
              stroke="light"
-             colors="primary:#8B4513,secondary:#C7889D"
+             colors="primary:#bfa25a,secondary:#C7889D"
              style="width:200px;height:200px">
             </lord-icon>
             <h2>Lluvia de Sobres</h2>
-            <p>Lo que más queremos es compartir contigo nuestro gran día, pero agradecemos mucho el gesto de un obsequio. Tendremos un cofre en la entrada para que puedas dejar tu sobre con efectivo</p>
+            <p>Mi mayor regalo es contar con tu presencia, pero si deseas hacerme un obsequio adicional, te ofrezco la opción de colocar efectivo en un sobre que podrás entregar el día del evento, en el cual encontrarás una cajita y sobre.</p>
             <p>¡Gracias!</p>
         </div>
-         <!-- Playlist -->
-         <div class="section-playlist fade-in-element">
-            <h2>Playlist</h2>
-             <lord-icon
-                 src="https://cdn.lordicon.com/vvlnxtgv.json"
-                 trigger="loop"
-                 delay="2000"
-                 stroke="light"
-                 colors="primary:#8B4513,secondary:#C7889D"
-                 style="width:200px;height:200px">
-             </lord-icon>
-            <p>Nos encantaría que nos sugieras esas canciones que sabes que son geniales y no pueden faltar.</p>
-            <button onclick="window.open('https://open.spotify.com/playlist/4bgs0PUtVn4OcWIBgNYi7p?si=d8f4618badc84124&pt=03833ade1e6784f89f183ea28c9fd9f5', '_blank')"> Abrir playlist en Spotify</button>
-        </div>
-         <!--imagen-->
-         <div class="section fade-in-element">
-            <img src="/Imagenes/v3.jpg" alt="Foto de la quinceañera" width="100%" loading="lazy">
-        </div>
-         <!--dresscode-->
-         <div class="section fade-in-element">
-            <h2>Dress Code</h2>
-            <lord-icon
-            src="https://cdn.lordicon.com/okgbpdra.json"
-            trigger="loop"
-            delay="2000"
-            stroke="light"
-            colors="primary:#8b4513,secondary:#c7889d"
-            style="width:200px;height:200px">
-        </lord-icon>
-            <p>Formal y elegante, no olvides abrigarte bien.</p>
-        </div>
-        <!--div cerezo-->
-        <div class="section-cerezo0"></div>   
        <!-- Galería de Fotos -->
        <div class="section fade-in-element">
-           <h2>Galería</h2>
            <div class="galeria">
-             <img src="/Imagenes/h2.jpg" alt="Foto 1" class="galeria-imagen" onclick="changePhoto(this)" loading="lazy">
-             <img src="/imagenes/v5.jpg" alt="Foto 2" class="galeria-imagen" onclick="changePhoto(this)" loading="lazy">
-             <img src="/imagenes/v1.jpg" alt="Foto 3" class="galeria-imagen" onclick="changePhoto(this)" loading="lazy">
-             <img src="/Imagenes/FOTOS-META.png" alt="Foto 4" class="galeria-imagen" onclick="changePhoto(this)" loading="lazy">
+             <img src="/Imagenes/fotogaleria.jpg" alt="Foto 1" class="galeria-imagen" onclick="changePhoto(this)" loading="lazy">
            </div>
         </div>
         <!-- Modal para visualización de fotos -->
@@ -218,6 +157,21 @@
             <span class="close" onclick="closeModal()">&times;</span>
             <img id="main-photo-modal" src="" alt="Imagen ampliada">
         </div>
+        <!-- Sección de Buenos Deseos -->
+        <div class="section-wishes fade-in-element">
+            <h2>Déjame un Buen Deseo</h2>
+        
+            <form id="wish-form">
+            <input type="text" id="wish-name" placeholder="Tu nombre" required>
+            <textarea id="wish-message" placeholder="Escribe tu deseo..." required></textarea>
+            <button type="submit">Enviar deseo</button>
+            </form>
+        
+            <button class="toggle-wishes-button" onclick="toggleWishes()">Ver deseos enviados</button>
+        
+            <div id="wishes-container" class="hidden"></div>
+        </div>
+  
          <!--filter-->
          <div class="section-filter fade-in-element">
             <lord-icon
@@ -225,19 +179,15 @@
              trigger="loop"
              delay="2000"
              stroke="light"
-             colors="primary:#8B4513,secondary:#C7889D"
+             colors="primary:#bfa25a,secondary:#C7889D"
              style="width:200px;height:200px">
             </lord-icon>
             <h2>#misquinceGabriela Abigail</h2>
             <p>Sube las foto a Instagram utilizando mi hashtag, y poder convertir estas memorias en eternas.</p>
         </div>
-        <!-- Imagen -->
-        <div class="section fade-in-element">
-            <img src="/imagenes/h1.jpg" alt="Foto de la quinceañera" width="100%" loading="lazy">
-        </div>
         <!-- frase final-->
         <div class="section-quote fade-in-element">
-            <h1>Tu presencia es el mejor regalo. Nos sentimos bendecidos de compartir este día tan especial contigo.</h1>
+            <h1>"Hay momentos inolvidables que se atesoran en el corazón para siempre; por esa razón, quiero que compartas conmigo este día tan especial." -Aby</h1>
         </div>
         <!-- Footer -->
         <footer>
@@ -251,6 +201,8 @@
             </div>
         </footer>
     </div>
+    <script src="/invitados.js"></script>
+    <script type="module" src="/database.js"></script>
     <script src="/script.js"></script>
 </body>
 </html>

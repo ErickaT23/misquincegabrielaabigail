@@ -70,9 +70,9 @@ body {
 }
 #seal h2 {
     margin: 0;
-    font-size: 20px;
+    font-size: 30px;
     color: white;
-    font-family: var(--font-1);
+    font-family: "Gwendolyn", cursive;
     font-weight: 400;
     font-style: italic;
 }
@@ -103,39 +103,54 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(/Imagenes/div4.png);
+    background-image: url(/Imagenes/div2.png);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     z-index: -1;  
 }
-.sintillo h1{
-    position: absolute;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: var(--color-1);
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-    margin: 0;
-    font-family: var(--font-1);
-    font-weight: 400;
-    font-style: italic;
-    font-size: 45px;
-    white-space: nowrap;
-    margin-top: 30px;
+.section-title {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    z-index: 2;
 }
-.sintillo h2 {
+.section-title h1, .section-title h2, .section-countdown h1{
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(to right,rgb(143, 60, 95) 0%,rgb(183, 102, 129) 25%,rgb(217, 137, 160) 50%,rgb(183, 102, 129) 75%, rgb(143, 60, 95) 100%);      
+    -webkit-background-clip: text;
+    color: transparent;
+    font-family: "Gwendolyn", cursive;
+    padding: 20px;
+}
+.section-title h1{
     position: absolute;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: var(--color-1);
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
     margin: 0;
-    font-family: var(--font-1);
     font-weight: 400;
     font-style: italic;
-    font-size: 50px;
+    font-size: 55px;
     white-space: nowrap;
-    margin-top: 150px;
+    margin-top: 55px;
+}
+.section-title h2 {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 55px;
+    white-space: nowrap;
+    margin-top: 120px;
 }
 .section , .section-playlist, .section-filter, .section-quote{
     padding: 0;
@@ -143,15 +158,10 @@ body {
     animation: fadeIn var(--scroll-animation-duration) ease-in forwards;
 }
 .section h1{
-    font-family: var(--font-1);
-    padding: 15px;
     font-weight: 400;
-    font-style: italic;
     font-size: 40px;
     margin-top: -10px;
     margin-bottom: -10px;
-    color: var(--color-1);
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
 }
 .section-filter, .section-playlist{
     background-color: #f8eef3ca;
@@ -167,15 +177,7 @@ body {
     width: 100%;
     height: auto;
 }
-.section-quote h1 {
-    font-family: var(--font-1);
-    font-weight: 400;
-    font-style: italic;
-    font-size: 30px;
-    color: var(--color-1);
-    padding: 15px;
-    margin: 0;
-}
+
 .section-main h2 {
     top: 18%;
     font-size: 50px;
@@ -193,7 +195,7 @@ body {
     margin-bottom: 10px;
 }
 .section-music h2{
-    color: #8B4513;
+    color: #bfa25a;
     font-family: var(--font-1);
     font-size: 20px;
     font-weight: 400;
@@ -212,33 +214,30 @@ body {
     align-items: center;
 }
 .section-countdown h1 {
-    color: rgb(183, 102, 129);
     text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-    font-family: var(--font-1);
-    font-size: 42px;
+    font-size: 56px;
     font-weight: 400;
-    font-style: italic;
-    padding: 10px;
     margin: 0;
 }
-.section-countdown p {
+.section-countdown p{
     margin: 0;
     color: rgb(183, 102, 129);
-    font-family: var(--font-1);
-    font-weight: 400;
-    font-style: italic;
     font-size: 24px;
     padding: 7px;
+    font-family: "Arapey", serif;
+    font-weight: 400;
+    font-style: italic;
+    margin-top: -10px;
 }
 .section-countdown h2 {
     color: var(--color-1);
     text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-    font-family: var(--font-1);
     font-size: 1.5em;
-    font-weight: 400;
-    font-style: italic;
     padding: 5px;
     margin: 0;
+    font-family: "Arapey", serif;
+    font-weight: 400;
+    font-style: italic;
 }
 #contador{
     display: flex;
@@ -250,7 +249,7 @@ body {
 .countdown-circle {
     width: 75px;
     height: 75px;
-    background:#8B4513;
+    background:#bfa25a;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
@@ -271,11 +270,11 @@ body {
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
     width: 180px;
     height: auto;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin: 20px auto; /* Esto centra el botón */
     border-radius: 10px;
     background-color: #ffffff91;
     cursor: pointer;
+    text-align: center; /* Asegura que el link esté centrado dentro */
 }
 .section-calendar a {
     text-decoration: none;
@@ -346,13 +345,21 @@ body {
     background-repeat: no-repeat;
     z-index: -1;
 }
-.section-b p{
-    font-family: var(--font-1);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 28px;
-    color: var(--color-1);
+.section-b p, .section-invi h1{
+   font-size: 32px; 
+   color: var(--color-1);
    margin: 0;
+   font-family: "Arapey", serif;
+   font-weight: 400;
+   font-style: italic;
+}
+.section-b h1, .section-b h2, .section-b h3, .section-invi h3{
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(to right, #bfa25a, #f5d37f, #d4af37, #f5d37f, #bfa25a);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-family: "Gwendolyn", cursive;
+    padding: 10px;
 }
 .section-playlist p {
     font-family: var(--font-1);
@@ -361,36 +368,40 @@ body {
     font-size: 28px;
     color: var(--color-1);
 }
-.section-b h1, .section-b h2, .section-b h3{
-    font-family: var(--font-1);
-    padding: 15px;
+.section-b h1, .section-b h2, .section-b h3, .section-invi h3{
     font-weight: 400;
-    font-style: italic;
-    font-size: 40px;
-    margin-top: -10px;
+    font-size: 45px;
     margin-bottom: -10px;
-    color: SaddleBrown;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    margin-top: 0;
 }
-.section h2, .section-playlist h2, .section-gifts h2, .section h3, .section-filter h2{
-    font-family: var(--font-1);
-    padding: 10px;
+.section h2, .section-playlist h2, .section-gifts h2, .section h3, .section-filter h2, .section-wishes h2{
     font-weight: 400;
-    font-style: italic;
-    font-size: 40px;
+    font-size: 44px;
     margin-top: 20px;
     margin-bottom: 10px;
-    color: var(--color-1);
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(to right,rgb(143, 60, 95) 0%,rgb(183, 102, 129) 25%,rgb(217, 137, 160) 50%,rgb(183, 102, 129) 75%, rgb(143, 60, 95) 100%);      
+    -webkit-background-clip: text;
+    color: transparent;
+    font-family: "Gwendolyn", cursive;
+    padding: 20px;
+}
+.section-quote h1{
+    font-weight: 400;
+    font-size: 36px;
+    background: linear-gradient(to right,rgb(143, 60, 95) 0%,rgb(183, 102, 129) 25%,rgb(217, 137, 160) 50%,rgb(183, 102, 129) 75%, rgb(143, 60, 95) 100%);      
+    -webkit-background-clip: text;
+    color: transparent;
+    font-family: "Gwendolyn", cursive;
+    padding: 10px;
 }
 .section p, .section-gifts p, .section-filter p{
-    font-family: var(--font-1);
-    font-style: italic;
-    font-weight: 400;
     font-size: 24px;
     padding: 5px;
-    margin: 0;
-    color: var(--color-1);
+    color: rgb(183, 102, 129);
+    font-family: "Arapey", serif;
+    font-weight: 400;
+    font-style: italic;
 }
 .section span{
     font-family: var(--font-1);
@@ -418,8 +429,8 @@ body {
     margin: 20px;
 }
 .galeria img {
-    width: 150px;
-    height: 150px;
+    width: 350px;
+    height: 320px;
     object-fit: cover;
     border-radius: 10px;
     transition: transform 0.3s;
@@ -463,7 +474,7 @@ body {
     cursor: pointer;
 }
 button {
-    background-color: SaddleBrown;
+    background-color: #bfa25a;
     color: #fff;
     border-radius: 5px;
     font-family: var(--font-1);
@@ -602,3 +613,81 @@ footer {
     opacity: 1;
     transform: translateY(0);
 }
+.section-wishes {
+    padding: 20px;
+    background-color: transparent;
+    margin-top: 30px;
+    border-radius: 15px;
+  }
+  
+  .section-wishes h2 {
+    margin-bottom: 20px;
+  }
+  
+  #wish-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  #wish-form input,
+  #wish-form textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    font-family: var(--font-1);
+    font-size: 1em;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-style: italic;
+  }
+  
+  #wish-form textarea {
+    height: 100px;
+    resize: none;
+  }
+  
+  #wishes-container {
+    margin-top: 20px;
+    text-align: left;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  #wishes-container p {
+    font-family: var(--font-1);
+    font-style: italic;
+    font-size: 1.1em;
+    color: var(--color-1);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  .visible {
+    display: block;
+  }
+  
+  .toggle-wishes-button {
+    margin-top: 15px;
+    background-color: transparent;
+    border: 2px solid var(--color-1);
+    color: var(--color-1);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-family: var(--font-1);
+    font-style: italic;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .toggle-wishes-button:hover {
+    background-color: var(--color-1);
+    color: white;
+  }
+  
